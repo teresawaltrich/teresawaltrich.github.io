@@ -29,14 +29,48 @@
         <div class="content-body notes">
           <article id="wastewater">
             <h3>From monthly headcounts to wastewater concentrations</h3>
-            <p>The client tracked employees by month. The platform needed annual wastewater volume and concentrations of nitrogen and biochemical oxygen demand (BOD).</p>
-            <p>I averaged the 12 monthly headcounts and used time at work to estimate annual BOD and nitrogen loads with the FGV tool and IPCC guidance. I estimated annual volume separately using the daily flow per person from ABNT NBR 7229.</p>
-            <p>Dividing each annual load by that volume gave me the concentrations in kg/m³. The platform reproduced the previous report’s sanitary wastewater result exactly.</p>
+            <p>Monthly staffing records can help estimate how much sanitary wastewater a site generates. For one agribusiness client, the challenge was translating those records into the three inputs the platform required — annual wastewater volume, biochemical oxygen demand (BOD) per cubic meter and nitrogen per cubic meter.</p>
+            <p>I adapted the method in FGV’s Brazilian GHG Protocol spreadsheet to estimate annual BOD and nitrogen loads from average headcount and hours worked. Dividing each load by the estimated annual volume gave the inlet concentrations in kg/m³.</p>
+            <details>
+              <summary>Calculation and checks</summary>
+              <p>The example below uses a hypothetical workforce. The BOD and nitrogen assumptions follow the FGV tool and the 2006 IPCC Guidelines used for this inventory. The daily flow estimate comes from ABNT NBR 7229.</p>
+              <dl class="calculations">
+                <dt>Average headcount</dt>
+                <dd>Sum of the 12 monthly counts ÷ 12</dd>
+                <dd>1,200 ÷ 12 = 100 employees</dd>
+                <dt>Annual BOD load</dt>
+                <dd>Average headcount × daily BOD per person × equivalent days on site</dd>
+                <dd>100 × 0.05 kg × (1,840 ÷ 24) ≈ 383.33 kg BOD</dd>
+                <dt>Annual nitrogen load</dt>
+                <dd>Average headcount × annual protein intake per person × nitrogen fraction × fraction of the year on site</dd>
+                <dd>100 × 31 kg × 0.16 × (1,840 ÷ 8,760) ≈ 104.18 kg N</dd>
+                <dt>Annual wastewater volume</dt>
+                <dd>Average headcount × daily flow per person × 365 days, converted from liters to cubic meters</dd>
+                <dd>100 × 70 L × 365 ÷ 1,000 = 2,555 m³</dd>
+                <dt>Concentrations at the treatment inlet</dt>
+                <dd>Annual load ÷ annual wastewater volume</dd>
+                <dd>383.33 kg BOD ÷ 2,555 m³ ≈ 0.1500 kg BOD/m³</dd>
+                <dd>104.18 kg N ÷ 2,555 m³ ≈ 0.0408 kg N/m³</dd>
+              </dl>
+              <p>The load estimates account for 1,840 hours at work per person. The volume estimate uses a 365-day year. Multiplying each unrounded concentration by the same volume recovers the original annual load.</p>
+              <p>For the client’s inventory, this approach reproduced the prior report’s sanitary wastewater result exactly. A senior GHG specialist reviewed and approved the method.</p>
+            </details>
           </article>
           <article id="energy">
-            <h3>Which energy total belongs in the denominator?</h3>
-            <p>A retailer’s renewable energy calculation used electricity alone as the denominator. The disclosure covered fuel as well. I converted both to gigajoules and flagged the difference.</p>
-            <p>Consider a company that uses 800 GJ of electricity and 200 GJ of fossil fuel. If 400 GJ of its electricity comes from renewable sources, that’s 50% of electricity use but only 40% of total energy use.</p>
+            <h3>What counts toward the renewable energy share?</h3>
+            <p>During a review of a retailer’s energy disclosure, I found that the reported percentage measured the renewable share of electricity. The SASB metric covered all energy consumed, including fuel.</p>
+            <p>Converting electricity and fuel use to gigajoules put both on the same basis. Brazil’s fuel blends also mattered for the numerator, since gasoline contains ethanol and diesel contains biodiesel.</p>
+            <details>
+              <summary>Worked example</summary>
+              <p>Suppose a company uses 800 GJ of electricity and 200 GJ of fossil fuel. Of the electricity consumed, 400 GJ comes from renewable sources.</p>
+              <dl class="calculations">
+                <dt>Renewable share of electricity</dt>
+                <dd>400 ÷ 800 × 100 = 50%</dd>
+                <dt>Renewable share of total energy</dt>
+                <dd>400 ÷ (800 + 200) × 100 = 40%</dd>
+              </dl>
+              <p>The same 400 GJ of renewable electricity represents a smaller share once the denominator includes fuel. In this example, using electricity alone overstates the renewable share of total energy by 10 percentage points.</p>
+            </details>
           </article>
         </div>
       </section>
