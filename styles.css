@@ -55,15 +55,6 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .nav-link:hover, .nav-link.active { color: var(--ink); }
 .nav-link.active { font-weight: 700; }
 
-.eyebrow {
-  margin-bottom: 1rem;
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
 
 .profile-hero {
   display: flex;
@@ -116,7 +107,6 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .proof-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.5rem clamp(2rem, 5vw, 5rem); }
 .proof-item { min-height: 205px; padding-top: 1.4rem; border-top: 1px solid #777874; }
 .proof-sectors { grid-column: 1 / -1; }
-.proof-kicker { margin-bottom: 0.65rem; color: #d0d0cc; font-size: 0.82rem; }
 .proof-value { margin: 0; font-size: clamp(3.2rem, 5.5vw, 5rem); font-weight: 600; letter-spacing: -0.065em; line-height: 0.98; }
 .count-up { display: inline-block; font-variant-numeric: tabular-nums; }
 .proof-scale { max-width: 760px; font-size: clamp(2.3rem, 3.8vw, 3.5rem); line-height: 1.05; }
@@ -168,28 +158,37 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .case-studies-button { min-width: 220px; }
 
 .page-intro { padding-block: clamp(4rem, 9vw, 7rem) 2.8rem; }
-.page-intro .eyebrow { margin-bottom: 1.2rem; }
 .page-intro h1 { margin-bottom: 1rem; font-size: clamp(3.5rem, 8vw, 6.5rem); font-weight: 500; letter-spacing: -0.08em; line-height: 0.95; }
 .intro-summary { max-width: 720px; margin-bottom: 0.9rem; color: #4f4f4f; font-size: 1.05rem; }
-.confidentiality-note { color: var(--muted); font-size: 0.76rem; }
 
 .case-list { padding-bottom: 4rem; }
 .case-card { margin-bottom: 2.4rem; border: 1px solid var(--line); background: var(--white); }
 .client-banner { padding: clamp(1.4rem, 3.5vw, 2.3rem); background: var(--ink); color: var(--white); }
-.client-label { margin-bottom: 0.6rem; color: #c5c5c5; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
-.client-banner h2 { max-width: 850px; margin: 0 0 0.45rem; font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 3.1rem); font-weight: 400; letter-spacing: -0.045em; line-height: 1.05; }
-.client-banner > p:last-child { margin: 0; color: #d0d0d0; font-size: 0.76rem; }
+.client-banner h2 { max-width: 850px; margin: 0; font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 3.1rem); font-weight: 400; letter-spacing: -0.045em; line-height: 1.05; }
 .case-content { padding: clamp(1.4rem, 3.5vw, 2.5rem); }
-.case-type { margin-bottom: 0.65rem; color: var(--muted); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .case-content > h3 { max-width: 850px; margin-bottom: 0.85rem; font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.12; }
 .case-lead { max-width: 850px; margin-bottom: 1.8rem; color: #4d4d4d; font-size: 0.98rem; }
 .case-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2.3rem); padding-top: 1.4rem; border-top: 1px solid var(--line); }
-.case-columns h4 { margin-bottom: 0.65rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.case-columns h4 { margin-bottom: 0.65rem; font-size: 1rem; font-weight: 700; line-height: 1.3; }
 .case-columns ul { margin: 0; padding-left: 1.1rem; color: #4e4e4e; font-size: 0.82rem; }
 .case-columns li { padding: 0 0 0.6rem 0.2rem; }
 .case-columns li::marker { color: #777; }
-.case-columns p { margin: 0; color: #4e4e4e; font-size: 0.86rem; }
-.case-outcome strong { color: var(--ink); font-size: 1.05rem; }
+.case-columns p { margin: 0; color: #4e4e4e; font-size: 0.95rem; }
+.case-outcome strong { color: var(--ink); }
+
+.notes h3 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.notes p { color: #4e4e4e; }
+.notes p:last-child { margin-bottom: 0; }
+.notes article + article { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+.notes article { scroll-margin-top: 2rem; }
+.repo-link { display: inline-block; font-size: 1.1rem; margin-top: 0.2rem; }
+.repo-link, .case-columns a, .site-footer p a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 
 .site-footer { background: var(--ink); color: var(--white); }
 .footer-content { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 112px; }
@@ -216,7 +215,10 @@ h1, h2, h3, h4, p { margin-top: 0; }
 
 @media (max-width: 560px) {
   body { font-size: 15px; }
-  .site-header { min-height: 70px; }
+  .site-header { flex-direction: column; gap: 0.6rem; padding-block: 1rem; }
+  .site-header nav { gap: clamp(1rem, 6vw, 2rem); }
+  .nav-link { white-space: nowrap; }
+  .page-intro h1 { font-size: clamp(2.25rem, 11.5vw, 3.5rem); }
   .profile-hero { padding-block: 2.8rem 2.5rem; }
   .profile-hero h1 { font-size: 2.25rem; }
   .portrait { width: 150px; height: 150px; }
@@ -224,7 +226,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
   .proof-grid { grid-template-columns: 1fr; gap: 1rem; }
   .proof-item { min-height: 145px; padding-bottom: 0.8rem; }
   .proof-scale { font-size: clamp(2.1rem, 8vw, 2.7rem); }
-  .proof-value { font-size: 3.8rem; }
+  .proof-value { font-size: clamp(2.6rem, 13vw, 3.8rem); }
   .fact-grid, .education-grid { grid-template-columns: 1fr; }
   .case-columns { grid-template-columns: 1fr; }
   .case-outcome { grid-column: auto; }
